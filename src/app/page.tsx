@@ -1,13 +1,14 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { Button } from "@/components/ui/button";
 
 export default function Home() {
   const [countdown, setCountdown] = useState(5);
+  const telegramLink = "https://t.me/Vazadosproibidaobot";
 
   useEffect(() => {
     if (countdown <= 0) {
-      // O redirecionamento foi removido para a exportação estática.
       return;
     }
 
@@ -32,10 +33,14 @@ export default function Home() {
           {countdown > 0 ? countdown : "Bem-vindo!"}
         </div>
 
-        {countdown > 0 && (
-            <p className="text-[13px] opacity-60">
-              Aguarde um momento...
-            </p>
+        {countdown > 0 ? (
+          <p className="text-[13px] opacity-60">Aguarde um momento...</p>
+        ) : (
+          <Button asChild size="lg" className="w-full">
+            <a href={telegramLink} target="_blank" rel="noopener noreferrer">
+              Acessar conteúdo
+            </a>
+          </Button>
         )}
       </div>
     </main>
