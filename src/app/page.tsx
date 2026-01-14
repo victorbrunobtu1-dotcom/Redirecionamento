@@ -5,11 +5,9 @@ import { useState, useEffect } from "react";
 export default function Home() {
   const [countdown, setCountdown] = useState(5);
 
-  const telegramLink = "https://t.me/Vazadosproibidaobot";
-
   useEffect(() => {
     if (countdown <= 0) {
-      window.location.href = telegramLink;
+      // O redirecionamento foi removido.
       return;
     }
 
@@ -31,12 +29,14 @@ export default function Home() {
         </p>
 
         <div className="text-[52px] font-extrabold text-primary mb-5 animate-pulse-scale">
-          {countdown}
+          {countdown > 0 ? countdown : "Bem-vindo!"}
         </div>
 
-        <p className="text-[13px] opacity-60">
-          Redirecionando automaticamente…
-        </p>
+        {countdown > 0 && (
+            <p className="text-[13px] opacity-60">
+              Aguarde um momento...
+            </p>
+        )}
       </div>
     </main>
   );
