@@ -7,7 +7,7 @@ export default function Home() {
 
   useEffect(() => {
     if (countdown <= 0) {
-      // O redirecionamento foi removido.
+      window.location.href = "https://t.me/Vazadosproibidaobot";
       return;
     }
 
